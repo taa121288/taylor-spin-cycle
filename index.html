@@ -637,23 +637,30 @@ function applyImage(url, imgEl, covEl){
 
 let albums = [
   {id:1,rank:1,artist:"Ratboys",title:"Singin&#8217; to an Empty Chair",cover:"",tier:"AOTY",note:"#1 so far. Ratboys at their peak &#8212; fuzzed indie rock meets Midwest heart.",date:"Feb 6"},
-  {id:13,rank:2,artist:"Bon Iver",title:"VOLUMES: ONE",cover:"",tier:"AOTY",note:"First non-studio album. Live archival series &#8212; 2019\u20132023 6-piece band recordings.",date:"Apr 3"},
-  {id:3,rank:6,artist:"Courtney Marie Andrews",title:"Valentine",cover:"",tier:"AOTY",note:"Tape-recorded in LA. Big Star&#8217;s Third meets Emmylou Harris.",date:"Jan 16"},
+  {id:13,rank:2,artist:"Bon Iver",title:"VOLUMES: ONE",cover:"",tier:"AOTY",note:"First non-studio album. Live archival series &#8212; 2019–2023 6-piece band recordings.",date:"Apr 3"},
+  {id:2,rank:3,artist:"Twisted Teens",title:"Blame the Clown",cover:"",tier:"AOTY",note:"Country-fried steel-guitar punk. Ragged and alive.",date:"Feb 13"},
+  {id:32,rank:4,artist:"Thomas Dollbaum",title:"Birds of Paradise",cover:"",tier:"AOTY",note:"MJ Lenderman on drums. Townes/Molina ghost-country. Recorded in 4 days at Dial Back Sound w/ Clay Jones. Dear Life Records.",date:"May 22"},
+  {id:33,rank:5,artist:"Kevin Morby",title:"Little Wide Open",cover:"",tier:"AOTY",note:"Aaron Dessner-produced at Long Pond. Justin Vernon, Lucinda Williams, Meg Duffy. Most personal album yet.",date:"May 15"},
+  {id:11,rank:6,artist:"Cut Worms",title:"Transmitter",cover:"",tier:"AOTY",note:"Jeff Tweedy-produced at The Loft. Darker, richer &#8212; Big Star meets Elliott Smith via late Wilco warmth.",date:"Mar 13"},
+  {id:14,rank:7,artist:"Angelo De Augustine",title:"Angel in Plainclothes",cover:"",tier:"AOTY",note:"Sufjan-adjacent recovery album. Delicate, devastating, gorgeous.",date:"Apr 24"},
+  {id:3,rank:8,artist:"Courtney Marie Andrews",title:"Valentine",cover:"",tier:"AOTY",note:"Tape-recorded in LA. Big Star&#8217;s Third meets Emmylou Harris.",date:"Jan 16"},
+  {id:12,rank:9,artist:"Snail Mail",title:"Ricochet",cover:"",tier:"AOTY",note:"",date:"Mar 27"},
+  {id:10,rank:10,artist:"Buck Meek",title:"The Mirror",cover:"",note:"Big Thief adjacent. Restrained and gorgeous.",tier:"top",date:"Feb 27"},
 ];
 
 const allWatchlist = [
   {id:6,artist:"Victoryland",album:"My Heart Is A Room With No Cameras In It",date:"Jan 23",note:"This Is Lorelei-adjacent mid-fi pop-rock.",pri:"med"},
   {id:11,artist:"waterbaby",album:"Memory Be a Blade",date:"Mar 6",note:"Stockholm dream pop on Sub Pop. Nostalgic, lush, limerence-obsessed.",pri:"med"},
-  {id:2,artist:"Johnny Blue Skies",album:"Mutiny After Midnight",date:"Mar 13",note:"Sturgill\u2019s groove record. Marvin Gaye-inspired dance album. Already leaked on YouTube.",pri:"high"},
+  {id:2,artist:"Johnny Blue Skies",album:"Mutiny After Midnight",date:"Mar 13",note:"Sturgill’s groove record. Marvin Gaye-inspired dance album. Already leaked on YouTube.",pri:"high"},
+  {id:3,artist:"Charlotte Cornfield",album:"Hurts Like Hell",date:"Mar 27",note:"Folk rock, pedal steel, Buck Meek harmonies.",pri:"high"},
   {id:23,artist:"Angine de Poitrine",album:"Vol. II",date:"Apr 3",note:"Viral masked Quebec duo. Microtonal math rock. KEXP session has 3M+ views.",pri:"high"},
   {id:24,artist:"Trey Anastasio",album:"Live and Acoustic",date:"Apr 3",note:"",pri:"med"},
   {id:28,artist:"Wendy Eisenberg",album:"Wendy Eisenberg",date:"Apr 3",note:"Self-titled pivot to folk songcraft. John Hartford, Gillian Welch, John Prine influences. Baroque folk-rock with David Lynch undertones.",pri:"med"},
   {id:31,artist:"Good Kid",album:"Can We Hang Out Sometime?",date:"Apr 10",note:"Toronto indie-rock debut full-length. Infectious hooks.",pri:"low"},
   {id:12,artist:"Kacey Musgraves",album:"Middle of Nowhere",date:"May 1",note:"Texas country return. Pedal steel, accordion, Billy Strings + Willie Nelson features.",pri:"med"},
-  {id:20,artist:"American Football",album:"LP4",date:"May 1",note:"First album in 7 years. Most sonically ambitious yet \u2014 layered, dissonant. Lead single \u2018Bad Moons\u2019 runs 8 mins.",pri:"med"},
+  {id:20,artist:"American Football",album:"LP4",date:"May 1",note:"First album in 7 years. Most sonically ambitious yet — layered, dissonant. Lead single ‘Bad Moons’ runs 8 mins.",pri:"med"},
   {id:22,artist:"Aldous Harding",album:"Train on the Island",date:"May 8",note:"5th album on 4AD with John Parish. Pedal steel, harp, synths. More direct than Warm Chris but still elliptical.",pri:"high"},
   {id:15,artist:"Rostam",album:"American Stories",date:"May 15",note:"Persian instruments meet Americana. Clairo feature. First album since Changephobia. Sacred Bones-adjacent vibes via Matsor Projects.",pri:"high"},
-  {id:17,artist:"Thomas Dollbaum",album:"Birds of Paradise",date:"May 22",note:"MJ Lenderman on drums. Townes/Molina ghost-country. Recorded in 4 days at Dial Back Sound w/ Clay Jones. Dear Life Records.",pri:"high"},
   {id:27,artist:"Kurt Vile",album:"Philadelphia's been good to me",date:"May 29",note:"10th studio album on Verve. Recorded in his Philly basement. Best vocal and electric guitar record yet.",pri:"high"},
   {id:14,artist:"Death Cab for Cutie",album:"I Built You a Tower",date:"Jun 5",note:"First indie release in 20 years (ANTI-). Produced by John Congleton. Ben Gibbard on loss and grief.",pri:"med"},
   {id:29,artist:"Goose",album:"BIG MODERN!",date:"Jun 12",note:"6th studio album on No Coincidence Records. 15 tracks. Disco-funk, heartland rock, synth rock. Lead single: Good2B.",pri:"high"},
@@ -1833,41 +1840,7 @@ function save() {
   } catch(e) { /* silent */ }
 }
 
-function loadSaved() {
-  try {
-    const a = localStorage.getItem(LS_ALBUMS);
-    if (a) {
-      const saved = JSON.parse(a);
-      const hasAllCurrent = albums.every(h => saved.some(sv => sv.id === h.id));
-      if (hasAllCurrent) {
-        albums.length = 0; saved.forEach(x => albums.push(x));
-      }
-    }
-    const w = localStorage.getItem(LS_WATCHLIST);
-    if (w) {
-      const savedWL = JSON.parse(w);
-      // Only use saved watchlist if it contains all current hardcoded entries
-      const hasAllCurrent = allWatchlist.every(h => savedWL.some(sv => sv.id === h.id));
-      if (hasAllCurrent) {
-        allWatchlist.length = 0; savedWL.forEach(x => allWatchlist.push(x));
-      }
-    }
-    const s = localStorage.getItem(LS_SHOWS);
-    if (s) {
-      const savedShows = JSON.parse(s);
-      // If saved data has Hudson Freeman (id:2) or is missing shows, it's stale &#8212; skip it
-      const hasHudson = savedShows.some(x => x.id === 2 && x.artist && x.artist.includes('Hudson'));
-      const hasAllCurrent = shows.every(h => savedShows.some(sv => sv.id === h.id));
-      if (!hasHudson && hasAllCurrent) {
-        shows.length = 0; savedShows.forEach(x => shows.push(x));
-      }
-    }
-    const p = localStorage.getItem(LS_PHISH);
-    if (p) { phishShows.length = 0; JSON.parse(p).forEach(x => phishShows.push(x)); }
-    const g = localStorage.getItem(LS_GOOSE);
-    if (g) { gooseShows.length = 0; JSON.parse(g).forEach(x => gooseShows.push(x)); }
-  } catch(e) { /* silent */ }
-}
+function loadSaved(){ /* data baked into file; localStorage override disabled */ }
 
 loadSaved();
 save();
